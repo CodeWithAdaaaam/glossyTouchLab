@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Glossy Touch Lab | L'éclat éditorial à Casablanca</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&amp;family=DM+Sans:wght@300;400;500;700&amp;family=Italiana&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-highest": "#e6e2df",
+                        "on-surface-variant": "#51443f",
+                        "primary-fixed": "#ffdbce",
+                        "inverse-surface": "#32302e",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "background": "#fdf8f5",
+                        "surface-container-high": "#ece7e4",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#ded9d6",
+                        "surface-variant": "#e6e2df",
+                        "on-primary-fixed": "#301408",
+                        "primary-container": "#e8b4a0",
+                        "secondary": "#8e4c40",
+                        "primary": "#7d5545",
+                        "surface": "#fdf8f5",
+                        "surface-container": "#f2edea",
+                        "tertiary-container": "#c7beb5",
+                        "outline-variant": "#d5c3bc",
+                        "inverse-on-surface": "#f5f0ed",
+                        "primary-fixed-dim": "#f0bba7",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#4c463f",
+                        "surface-tint": "#7d5545",
+                        "secondary-fixed-dim": "#ffb4a6",
+                        "secondary-fixed": "#ffdad4",
+                        "on-secondary-fixed-variant": "#71352a",
+                        "surface-container-low": "#f8f3f0",
+                        "on-tertiary-fixed": "#1f1b15",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#ebe1d7",
+                        "secondary-container": "#fea999",
+                        "tertiary-fixed-dim": "#cec5bb",
+                        "on-background": "#1c1b1a",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#1c1b1a",
+                        "inverse-primary": "#f0bba7",
+                        "tertiary": "#645d56"
+                    },
+                    fontFamily: {
+                        serif: ["Cormorant Garamond", "serif"],
+                        sans: ["DM Sans", "sans-serif"],
+                        accent: ["Italiana", "serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .shimmer-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to bottom right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(45deg);
+            animation: shimmer 4s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        @keyframes morph {
+            0%, 100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+            33% { border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%; }
+            66% { border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%; }
+        }
+
+        .morphing-blob {
+            animation: morph 8s ease-in-out infinite;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: fit-content;
+            animation: marquee 40s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .star-float {
+            animation: starFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes starFloat {
+            0%, 100% { transform: translateY(0); opacity: 0.4; }
+            50% { transform: translateY(-20px); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-sans selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-8 py-4 max-w-full bg-white/70 dark:bg-stone-900/70 backdrop-blur-md transition-all duration-300">
+<div class="text-2xl font-serif text-[#1C1B1A] dark:text-stone-100 flex items-center gap-2"><img alt="Glossy Touch Lab Logo" class="h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0ui5x3t4SxX71EOq0xGCfr3LxAdXwxqW1w6KhDv5hGyMdGkaUfSJbR6pfLSGo2aqiPMAVUtuJl_bAqsFdJfGPpvumyZ6t_Q9HTNltBrgvN5fAt7wf4a5SQazeRWgzOoF8rmJSh4J0Fr3yaFOd0lMRvP-KsAftpdR4JQqL5vhwOA1C68UFMaoO0k8auC7qpOJiZlLPgDfvRGsT99Z3Z_CNR41NhecAIPXqgKmYXRUAqlOHXo43NmBPnZf589xdvUTRaYFATh923l4U58"/></div>
+<div class="hidden md:flex items-center space-x-10">
+<a class="text-[#51443F] dark:text-stone-400 font-medium hover:text-[#8E4C40] transition-colors duration-300 font-sans" href="#services">Services</a>
+<a class="text-[#51443F] dark:text-stone-400 font-medium hover:text-[#8E4C40] transition-colors duration-300 font-sans" href="#atelier">L'Atelier</a>
+<a class="text-[#51443F] dark:text-stone-400 font-medium hover:text-[#8E4C40] transition-colors duration-300 font-sans" href="#artistes">Artistes</a>
+<a class="text-[#51443F] dark:text-stone-400 font-medium hover:text-[#8E4C40] transition-colors duration-300 font-sans" href="#contact">Contact</a>
+</div>
+<button class="bg-primary text-white px-8 py-2.5 rounded-full font-sans font-bold uppercase tracking-wider text-sm shimmer-btn active:scale-95 transition-all">
+            Réserver
+        </button>
+</nav>
+<!-- Hero Section -->
+<header class="relative min-height-[921px] pt-32 pb-20 px-8 overflow-hidden">
+<!-- Floating Sparkles -->
+<div class="absolute top-40 left-[15%] text-primary-container star-float opacity-60">
+<span class="material-symbols-outlined text-4xl" data-icon="sparkles">colors_spark</span>
+</div>
+<div class="absolute bottom-20 left-[10%] text-secondary star-float opacity-40" style="animation-delay: 1.5s;">
+<span class="material-symbols-outlined text-2xl" data-icon="star">star</span>
+</div>
+<div class="absolute top-60 right-[25%] text-primary star-float opacity-50" style="animation-delay: 3s;">
+<span class="material-symbols-outlined text-3xl" data-icon="flare">flare</span>
+</div>
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div class="relative z-10 space-y-8">
+<p class="font-accent text-secondary text-xl tracking-[0.2em]">Where Beauty Meets Perfection</p>
+<h1 class="font-serif text-7xl md:text-8xl leading-tight text-on-surface">
+                    Glossy Touch <br/>
+<span class="italic font-light text-secondary">Lab.</span>
+</h1>
+<div class="flex flex-wrap gap-4 mt-8">
+<span class="px-6 py-2 rounded-full glass-card border-primary/10 text-primary flex items-center gap-2 font-medium">💅 Onglerie</span>
+<span class="px-6 py-2 rounded-full glass-card border-primary/10 text-primary flex items-center gap-2 font-medium">💇‍♀️ Coiffure</span>
+<span class="px-6 py-2 rounded-full glass-card border-primary/10 text-primary flex items-center gap-2 font-medium">✨ Esthétique</span>
+</div>
+<div class="flex flex-col sm:flex-row gap-6 pt-6">
+<button class="bg-secondary text-white px-10 py-4 rounded-full font-sans font-bold uppercase tracking-widest hover:shadow-xl hover:shadow-secondary/20 transition-all">
+                        Prendre rendez-vous
+                    </button>
+<button class="border border-outline-variant/30 text-secondary px-10 py-4 rounded-full font-sans font-bold uppercase tracking-widest hover:bg-white transition-all">
+                        Voir nos services
+                    </button>
+</div>
+</div>
+<div class="relative flex justify-center items-center">
+<div class="morphing-blob absolute w-[400px] h-[400px] md:w-[600px] md:h-[600px] bg-gradient-to-tr from-primary-container/40 to-secondary-container/30 blur-3xl -z-10"></div>
+<div class="relative w-full max-w-md aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl rotate-3">
+<img class="w-full h-full object-cover" data-alt="Close up of a woman with radiant skin and soft makeup, holding her hand with manicured nails to her face, elegant editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIM9L4nBNEF-_HMpwDRYcbawCg34OmtR8JTCwJnPjUdiMfHuAVvXL4ihNg6Vh1mLUfBOtFWO0LAq6ReqMwbz3ZxfI6pI1KSYUWlYlI1mgZDwMGg4_Dw-0cy92Uk8Z0JlwgQ1FBCvuEkcTeW_SigMSftTzd1EpoyHG12hBcusyNRzvBAiKXpyR0VFp7HIXqHP1qN7DNitlYTjhp5eBtwqEzkIb9WV2GQPs8W9bgayb30pZzwQbvygNcpSTbnQI440XDcyzFEl7XEVOq"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Marquee -->
+<div class="bg-secondary overflow-hidden py-4 border-y border-white/10">
+<div class="marquee-track">
+<div class="flex items-center space-x-12 px-6">
+<span class="text-white font-sans font-bold uppercase tracking-[0.3em] text-sm whitespace-nowrap">ONGLERIE</span>
+<span class="material-symbols-outlined text-white/50 text-xs" data-icon="circle">circle</span>
+<span class="text-white font-sans font-bold uppercase tracking-[0.3em] text-sm whitespace-nowrap">GELBOTTLEINC</span>
+<span class="material-symbols-outlined text-white/50 text-xs" data-icon="circle">circle</span>
+<span class="text-white font-sans font-bold uppercase tracking-[0.3em] text-sm whitespace-nowrap">COIFFURE</span>
+<span class="material-symbols-outlined text-white/50 text-xs" data-icon="circle">circle</span>
+<span class="text-white font-sans font-bold uppercase tracking-[0.3em] text-sm whitespace-nowrap">LISSAGES</span>
+<span class="material-symbols-outlined text-white/50 text-xs" data-icon="circle">circle</span>
+<span class="text-white font-sans font-bold uppercase tracking-[0.3em] text-sm whitespace-nowrap">SOINS CHEVEUX</span>
+<span class="material-symbols-outlined text-white/50 text-xs" data-icon="circle">circle</span>
+<span class="text-white font-sans font-bold uppercase tracking-[0.3em] text-sm whitespace-nowrap">ESTHÉTIQUE</span>
+<span class="material-symbols-outlined text-white/50 text-xs" data-icon="circle">circle</span>
+<span class="text-white font-sans font-bold uppercase tracking-[0.3em] text-sm whitespace-nowrap">CASABLANCA</span>
+<span class="material-symbols-outlined text-white/50 text-xs" data-icon="circle">circle</span>
+<span class="text-white font-sans font-bold uppercase tracking-[0.3em] text-sm whitespace-nowrap">GLOSSY TOUCH LAB</span>
+</div>
+<!-- Duplicate for loop -->
+<div class="flex items-center space-x-12 px-6">
+<span class="text-white font-sans font-bold uppercase tracking-[0.3em] text-sm whitespace-nowrap">ONGLERIE</span>
+<span class="material-symbols-outlined text-white/50 text-xs" data-icon="circle">circle</span>
+<span class="text-white font-sans font-bold uppercase tracking-[0.3em] text-sm whitespace-nowrap">GELBOTTLEINC</span>
+<span class="material-symbols-outlined text-white/50 text-xs" data-icon="circle">circle</span>
+<span class="text-white font-sans font-bold uppercase tracking-[0.3em] text-sm whitespace-nowrap">COIFFURE</span>
+<span class="material-symbols-outlined text-white/50 text-xs" data-icon="circle">circle</span>
+<span class="text-white font-sans font-bold uppercase tracking-[0.3em] text-sm whitespace-nowrap">LISSAGES</span>
+<span class="material-symbols-outlined text-white/50 text-xs" data-icon="circle">circle</span>
+<span class="text-white font-sans font-bold uppercase tracking-[0.3em] text-sm whitespace-nowrap">SOINS CHEVEUX</span>
+<span class="material-symbols-outlined text-white/50 text-xs" data-icon="circle">circle</span>
+<span class="text-white font-sans font-bold uppercase tracking-[0.3em] text-sm whitespace-nowrap">ESTHÉTIQUE</span>
+<span class="material-symbols-outlined text-white/50 text-xs" data-icon="circle">circle</span>
+<span class="text-white font-sans font-bold uppercase tracking-[0.3em] text-sm whitespace-nowrap">CASABLANCA</span>
+<span class="material-symbols-outlined text-white/50 text-xs" data-icon="circle">circle</span>
+<span class="text-white font-sans font-bold uppercase tracking-[0.3em] text-sm whitespace-nowrap">GLOSSY TOUCH LAB</span>
+</div>
+</div>
+</div>
+<!-- About Section -->
+<section class="py-24 px-8 max-w-7xl mx-auto overflow-hidden" id="atelier">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary-container/20 blur-3xl group-hover:bg-primary-container/30 transition-all duration-700"></div>
+<div class="relative rounded-2xl overflow-hidden aspect-[3/4]">
+<img class="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-700" data-alt="Minimalist luxury beauty salon interior with beige tones, marble counters, and soft curved lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1QRJIx6f0WymgX6F9invPU074ysO2xTdPw8XKvirQ6yG3K-ilgqwcNlU1cBWYHSSHDzUWPN-u7yKu7gUTrRv4GpuI46M-i5jP9uwXCBB3kgX0Go_rEDTwFcTHiG1Xw8dolLrg__hNaNagzCFu9h54tb4j6maGlT5K3TB_heGlQDLdSJoVBefZBJHLSfGFYImus787TFqkYM852Tefr7HaY-WZtE64pXF248Kp3YE_tYUhF36KSBFrRgPUKTjVjDeBqRV3QE161hY8"/>
+</div>
+</div>
+<div class="space-y-8">
+<h2 class="font-serif text-5xl md:text-6xl text-on-surface leading-tight">Un espace dédié à votre beauté</h2>
+<p class="font-sans text-on-surface-variant text-lg leading-relaxed max-w-xl">
+                    Situé au cœur de Casablanca, Glossy Touch Lab redéfinit les standards de la beauté. Notre atelier est un sanctuaire où chaque détail a été pensé pour votre confort et votre éclat.
+                </p>
+<ul class="space-y-6">
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary pt-1" data-icon="sparkles">colors_spark</span>
+<div>
+<h4 class="font-sans font-bold text-lg text-primary">Expertise Certifiée</h4>
+<p class="text-on-surface-variant">Des artistes formés aux dernières techniques internationales.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary pt-1" data-icon="sparkles">colors_spark</span>
+<div>
+<h4 class="font-sans font-bold text-lg text-primary">Produits Premium</h4>
+<p class="text-on-surface-variant">Une sélection rigoureuse des meilleures marques comme The GelBottle.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary pt-1" data-icon="sparkles">colors_spark</span>
+<div>
+<h4 class="font-sans font-bold text-lg text-primary">Atmosphère Épurée</h4>
+<p class="text-on-surface-variant">Un cadre luxueux et apaisant pour une parenthèse enchantée.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Services Grid -->
+<section class="py-24 bg-surface-container-low px-8" id="services">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-20 space-y-4">
+<span class="font-accent text-secondary tracking-widest uppercase text-sm">Nos Univers</span>
+<h2 class="font-serif text-5xl md:text-6xl text-on-surface">L'Art de se Sublimer</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Service 1 -->
+<div class="glass-card p-1 rounded-3xl group hover:-translate-y-4 transition-all duration-500 hover:shadow-2xl hover:shadow-primary-container/10">
+<div class="bg-white rounded-[1.4rem] overflow-hidden h-full">
+<div class="h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Close up of minimalist almond shaped nails with a subtle glossy nude finish." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0iYAMhPwV8ztdqSFbWwLScYy4eaDTC1EPt3oirUQILcuGF-sp2ok1A37Ukjw0Qoi8w2FcNLUT3bzDO0mS1og1-0VKGSqxVwgpHbAvfRjbEIwwHo-40H1FK1EoHgsuZTUlfucpNDoLVbNKTUGjpXSNJ5Q4Mh4DQSQLa97RN0jFLOdzNr9Q6h_hGrvV5otT9kCGt2vD1WA-wxeV_jYIi_y6uDSFr2F2J7JZTE8skn8qOVKkXnx0gIIxAln5vw9BdP2AzSnG_WSoBxZe"/>
+</div>
+<div class="p-8 space-y-6">
+<h3 class="font-serif text-3xl text-primary">Onglerie</h3>
+<ul class="space-y-3 font-sans text-on-surface-variant">
+<li class="flex justify-between border-b border-outline-variant/10 pb-1">
+<span>Manucure Russe</span>
+<span class="font-medium">250 DH</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-1">
+<span>Pose Gel Extension</span>
+<span class="font-medium">450 DH</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-1">
+<span>Gel semi-permanent</span>
+<span class="font-medium">200 DH</span>
+</li>
+<li class="flex justify-between">
+<span>Nail Art Design</span>
+<span class="font-medium">Sur devis</span>
+</li>
+</ul>
+<button class="w-full py-3 rounded-full border border-secondary/20 text-secondary font-bold text-xs uppercase tracking-widest hover:bg-secondary hover:text-white transition-all">Découvrir</button>
+</div>
+</div>
+</div>
+<!-- Service 2 -->
+<div class="glass-card p-1 rounded-3xl group hover:-translate-y-4 transition-all duration-500 hover:shadow-2xl hover:shadow-primary-container/10">
+<div class="bg-white rounded-[1.4rem] overflow-hidden h-full">
+<div class="h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Back view of a woman with long glossy flowing hair, golden highlights, luxury salon finish." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxtRbNpTxXYHIj1BlHRCRpso1S8oeg74Zq6v8UBrTtXVBNqgAJ-6PSA3P62qCF_06rj9nSzzSMyJPNHvP8Y3elTS7Uyi0_r0b454TEjm1UtCa18fW5kt-49BQ5tXbnfLPA63IyU2x1wHA2CiMHIQtQlX82slgR5qCXVz7T4CEAs7DNcbzhskrIvjb_HDifCM3_zm42TW2_DZ393Rrb9aPlaJ2pf89Ox5g0ZI8rnXgc88KUqXwHMgLU86OexmN0mBdcvaU2JhrUJwlw"/>
+</div>
+<div class="p-8 space-y-6">
+<h3 class="font-serif text-3xl text-primary">Coiffure</h3>
+<ul class="space-y-3 font-sans text-on-surface-variant">
+<li class="flex justify-between border-b border-outline-variant/10 pb-1">
+<span>Brushing Signature</span>
+<span class="font-medium">150 DH</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-1">
+<span>Lissage Protéine</span>
+<span class="font-medium">1200 DH</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-1">
+<span>Coloration Premium</span>
+<span class="font-medium">500 DH</span>
+</li>
+<li class="flex justify-between">
+<span>Soin Profond</span>
+<span class="font-medium">350 DH</span>
+</li>
+</ul>
+<button class="w-full py-3 rounded-full border border-secondary/20 text-secondary font-bold text-xs uppercase tracking-widest hover:bg-secondary hover:text-white transition-all">Découvrir</button>
+</div>
+</div>
+</div>
+<!-- Service 3 -->
+<div class="glass-card p-1 rounded-3xl group hover:-translate-y-4 transition-all duration-500 hover:shadow-2xl hover:shadow-primary-container/10">
+<div class="bg-white rounded-[1.4rem] overflow-hidden h-full">
+<div class="h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Close up of a face receiving a luxury facial treatment, soft glowing skin and steam." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTXyzZZlCNz92aTwVo6ur14O2gtwgm-YfMIo3Iu6u9zZ10RCp7wWXmVa7CQ9ecnUBDrZeBI4EZmnFU3jnkKL6-tLgSx45E8aowXWPtBc3Csi9xeqRluvW_rA-QiA6sGEPpU5NduSpaCW8QYZgwM4b1ixKQLKXMySmL__a2xmtHBhuprQE_BA0x5m1QaD_D0XAOjlQDtONrnwcja2YizxajDGp-dQBi-aSURdT2CCS9UPJQypM4SgbFmdnsigvScUJaMzzAueQxTcpd"/>
+</div>
+<div class="p-8 space-y-6">
+<h3 class="font-serif text-3xl text-primary">Esthétique</h3>
+<ul class="space-y-3 font-sans text-on-surface-variant">
+<li class="flex justify-between border-b border-outline-variant/10 pb-1">
+<span>Soin Hydrafacial</span>
+<span class="font-medium">800 DH</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-1">
+<span>Épilation Visage</span>
+<span class="font-medium">150 DH</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-1">
+<span>Rehaussement Cils</span>
+<span class="font-medium">400 DH</span>
+</li>
+<li class="flex justify-between">
+<span>Microblading</span>
+<span class="font-medium">1500 DH</span>
+</li>
+</ul>
+<button class="w-full py-3 rounded-full border border-secondary/20 text-secondary font-bold text-xs uppercase tracking-widest hover:bg-secondary hover:text-white transition-all">Découvrir</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Gallery Masonry -->
+<section class="py-24 px-8 max-w-full overflow-hidden">
+<div class="max-w-7xl mx-auto">
+<div class="flex justify-between items-end mb-12">
+<div class="space-y-4">
+<span class="font-accent text-secondary tracking-widest uppercase text-sm">Le Lab en images</span>
+<h2 class="font-serif text-5xl text-on-surface">Instantanés d'Éclat</h2>
+</div>
+<div class="hidden md:block">
+<button class="group flex items-center gap-3 text-secondary font-bold text-sm tracking-widest uppercase">
+                        Voir tout le portfolio
+                        <span class="material-symbols-outlined transition-transform group-hover:translate-x-2" data-icon="trending_flat">trending_flat</span>
+</button>
+</div>
+</div>
+<div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+<div class="relative overflow-hidden rounded-2xl group">
+<img class="w-full group-hover:scale-105 transition-all duration-700" data-alt="Detailed view of luxury nail art with pearl accents and gold leaf." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCu6rbuYZRK0w_k8VpDg7lB7MlHIcaoa8w9mHHroSkousx-LnD5Y2LvOmqn3Fc3U3OJTYPrAi74TrHk91s8hkwhRRdlHuRuygHjbnT1GzGxWD1SsN8DKHAbN-YkvslmMjIcqzklnxYuJtxo7vFJ011WeG1TiECb42JujFAvbPooDSKNJlYCLEzwHwc_NacjZ9Wjw3FCJz_DohvvE7a93qL687rYWI1goxou_7I6Lo1O608UgZyXwTmLNpvJdIjDWatrgyFRNqP_7Wi"/>
+<div class="absolute inset-0 bg-secondary/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl" data-icon="visibility">visibility</span>
+</div>
+</div>
+<div class="relative overflow-hidden rounded-2xl group">
+<img class="w-full group-hover:scale-105 transition-all duration-700" data-alt="Elegant hair salon station with circular mirror and minimalist products." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8DTIeIU1M15R8Saqf_19z0UH-bYDRKAnfCeUv0749OfaXhRrzm5jXnQdLxJZ8E_CiGJP-2WCl00s3KxOMuwqL19DYqkHfEf5bENLHmrKXEY0PRmOIodqMYf2DqVIgBq7CVkaGbR3cPqV_lrmvEqgHHPeyRkAkc2roPGJe8Q2fYp5Edo0LEFW86SyZm9j1fS9z8vJcPme2Eo6ojQRlDTxTXdIDFXNEXTd6yTr0Oo-5T5UNeocREslBmPgEWfvOSulRfW9uqJkXITfJ"/>
+<div class="absolute inset-0 bg-secondary/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl" data-icon="visibility">visibility</span>
+</div>
+</div>
+<div class="relative overflow-hidden rounded-2xl group">
+<img class="w-full group-hover:scale-105 transition-all duration-700" data-alt="A model showing her freshly colored hair, soft waves, sunset lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6s1QqGaRZWk_tACBcc08jvCUatPgPhhErsTf94nyDurVNrNcSgNEugYpdAxAFUrsMjTIKnGHxAlUxBIhL5-W1OSjjDYLEyk4qHDprvlaO0VssKiUiRO0QqF9ZLNV9vnZl9r7vncX1mxtYSdYy4K0AN8Y9jjaRueknIGYLz0yU-Bg7v5FORyiDjz-zH4JQ4D_k2_8TUwPXDMBFtkkRzat-5ZThdP7VlbYWyo8EzpaTtw2NqC_Ctb1n9rqCvKr0INJ4vhz9zNGyZ2lk"/>
+<div class="absolute inset-0 bg-secondary/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl" data-icon="visibility">visibility</span>
+</div>
+</div>
+<div class="relative overflow-hidden rounded-2xl group">
+<img class="w-full group-hover:scale-105 transition-all duration-700" data-alt="Interior shot showing the soft seating area with luxury aesthetic books." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXPTk-Mp6fTKX08jyJfwTvkVjd46vQu4_aiuTUl66uv2tY41SbiiSJ0e6WrlzRX2pvGjXR-ItV-JyaPZlWfHM-SKmg_gxpzFDzw4Bh4aX0tyiGmPPgL0lAfLbm1q9dSn2j4_Y5OrUjtI6PVkHerrXtdiuPukL0bMaiu1RimTbdv-QoIsJBhM8RH4WeSnGeNHHJbNcFIVIt_C0KaOR-PbgLyIliXfoIuK6S81YBBIES30fBRLyVe9xBg3aMOnGUzYwOAMODg7cncD-c"/>
+<div class="absolute inset-0 bg-secondary/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl" data-icon="visibility">visibility</span>
+</div>
+</div>
+<div class="relative overflow-hidden rounded-2xl group">
+<img class="w-full group-hover:scale-105 transition-all duration-700" data-alt="Macro shot of shimmering cosmetic pigments on a marble surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnfsoP34nCS8slol9CE5ZAlywRwTZQhN3jDuEzcBRX1pvYJnEjRZ8cofUDORzIFUWyTQvOJsmq2L-xUhj7OUjpjtKi1a4AoUxUTiEy5EKPkRUhTMES6ObbcjBLB9jyiTSeQnpumgqcprFD2Cj7hq-lVUCpZzus3U5jX6IDZPH8kTZ7kPsIoGWaT1gCJ2HQfV9KCtTLPFByLvJg8HbGCBjiYyTJavlk808hqZB1eyOrcx4CTbivsGCaAcmpYZBMDnPGJW-ncNBNI7YJ"/>
+<div class="absolute inset-0 bg-secondary/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl" data-icon="visibility">visibility</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="bg-surface-container-low py-24 px-8 overflow-hidden">
+<div class="max-w-4xl mx-auto text-center relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 opacity-10">
+<span class="material-symbols-outlined text-[10rem]" data-icon="format_quote">format_quote</span>
+</div>
+<div class="relative space-y-12">
+<div class="flex justify-center gap-1">
+<span class="material-symbols-outlined text-primary-container" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<blockquote class="font-serif italic text-3xl md:text-4xl text-on-surface leading-snug">
+                    "Une expérience absolument divine. Le personnel est aux petits soins et les résultats dépassent mes attentes à chaque visite. Mon rendez-vous mensuel incontournable à Casablanca."
+                </blockquote>
+<div class="space-y-2">
+<cite class="not-italic font-sans font-bold text-lg text-primary uppercase tracking-widest">— Sarah Benani</cite>
+<p class="text-on-surface-variant text-sm font-accent">Cliente fidèle depuis 2023</p>
+</div>
+<div class="flex justify-center gap-4 pt-8">
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-24 px-8 max-w-7xl mx-auto" id="contact">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
+<div class="space-y-12">
+<div class="space-y-4">
+<span class="font-accent text-secondary tracking-widest uppercase text-sm">Nous Contacter</span>
+<h2 class="font-serif text-5xl md:text-6xl text-on-surface">Prête pour l'éclat ?</h2>
+</div>
+<div class="space-y-8">
+<div class="flex items-center gap-6">
+<div class="w-14 h-14 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+</div>
+<div>
+<h4 class="font-sans font-bold text-on-surface">Adresse</h4>
+<p class="text-on-surface-variant">Angle Bd Abdellatif Ben Kaddour, Casablanca 20100</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="w-14 h-14 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</div>
+<div>
+<h4 class="font-sans font-bold text-on-surface">Téléphone</h4>
+<p class="text-on-surface-variant">+212 5 22 XX XX XX</p>
+</div>
+</div>
+</div>
+<a class="inline-flex items-center gap-4 bg-[#25D366] text-white px-8 py-4 rounded-full font-sans font-bold uppercase tracking-widest hover:shadow-lg transition-all" href="https://wa.me/21200000000" target="_blank">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+                    WhatsApp Booking
+                </a>
+</div>
+<div class="glass-card p-12 rounded-3xl">
+<form class="space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-2">
+<label class="font-accent text-xs uppercase tracking-widest text-on-surface-variant">Nom Complet</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-secondary transition-all py-2 placeholder:text-stone-300" placeholder="Meryem Alaoui" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-accent text-xs uppercase tracking-widest text-on-surface-variant">Email</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-secondary transition-all py-2 placeholder:text-stone-300" placeholder="meryem@example.com" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-accent text-xs uppercase tracking-widest text-on-surface-variant">Service Souhaité</label>
+<select class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-secondary transition-all py-2 text-on-surface-variant">
+<option>Onglerie</option>
+<option>Coiffure</option>
+<option>Esthétique</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-accent text-xs uppercase tracking-widest text-on-surface-variant">Votre Message</label>
+<textarea class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-secondary transition-all py-2 placeholder:text-stone-300" placeholder="Parlez-nous de vos envies..." rows="3"></textarea>
+</div>
+<button class="w-full bg-primary text-white py-4 rounded-full font-sans font-bold uppercase tracking-widest shimmer-btn transition-all">Envoyer la demande</button>
+</form>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-[#1A1218] text-stone-400 w-full px-8 md:px-16 pt-24 pb-12">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-16">
+<div class="md:col-span-1 space-y-6">
+<div class="text-3xl font-serif text-white mb-4"><img alt="Glossy Touch Lab Logo" class="h-16 w-auto object-contain brightness-0 invert" src="https://lh3.googleusercontent.com/aida/ADBb0ui5x3t4SxX71EOq0xGCfr3LxAdXwxqW1w6KhDv5hGyMdGkaUfSJbR6pfLSGo2aqiPMAVUtuJl_bAqsFdJfGPpvumyZ6t_Q9HTNltBrgvN5fAt7wf4a5SQazeRWgzOoF8rmJSh4J0Fr3yaFOd0lMRvP-KsAftpdR4JQqL5vhwOA1C68UFMaoO0k8auC7qpOJiZlLPgDfvRGsT99Z3Z_CNR41NhecAIPXqgKmYXRUAqlOHXo43NmBPnZf589xdvUTRaYFATh923l4U58"/></div>
+<p class="font-sans leading-relaxed text-sm">
+                    L'excellence de la beauté éditoriale à Casablanca. Un savoir-faire unique pour révéler votre éclat naturel.
+                </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-stone-800 flex items-center justify-center hover:text-white hover:border-white transition-all" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="link">link</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-stone-800 flex items-center justify-center hover:text-white hover:border-white transition-all" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="photo_camera">photo_camera</span>
+</a>
+</div>
+</div>
+<div class="space-y-6">
+<h5 class="text-white font-serif text-xl">L'Atelier</h5>
+<ul class="space-y-3 font-sans text-sm">
+<li><a class="hover:text-[#E8B4A0] transition-colors" href="#">Notre Histoire</a></li>
+<li><a class="hover:text-[#E8B4A0] transition-colors" href="#">Nos Artistes</a></li>
+<li><a class="hover:text-[#E8B4A0] transition-colors" href="#">Le Studio</a></li>
+<li><a class="hover:text-[#E8B4A0] transition-colors" href="#">Produits</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h5 class="text-white font-serif text-xl">Services</h5>
+<ul class="space-y-3 font-sans text-sm">
+<li><a class="hover:text-[#E8B4A0] transition-colors" href="#">Onglerie</a></li>
+<li><a class="hover:text-[#E8B4A0] transition-colors" href="#">Coiffure &amp; Soins</a></li>
+<li><a class="hover:text-[#E8B4A0] transition-colors" href="#">Esthétique Avancée</a></li>
+<li><a class="hover:text-[#E8B4A0] transition-colors" href="#">Événements</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h5 class="text-white font-serif text-xl">Newsletter</h5>
+<p class="text-sm">Inscrivez-vous pour recevoir nos conseils beauté et offres exclusives.</p>
+<div class="relative">
+<input class="w-full bg-white/5 border-0 border-b border-stone-700 focus:ring-0 focus:border-[#E8B4A0] text-white py-3 pr-10 text-sm" placeholder="Votre email" type="email"/>
+<button class="absolute right-0 top-1/2 -translate-y-1/2 text-[#E8B4A0]">
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-stone-800 flex flex-col md:row justify-between items-center gap-6">
+<p class="text-xs uppercase tracking-widest">© 2024 Glossy Touch Lab. L'éclat éditorial.</p>
+<div class="flex gap-8 text-xs uppercase tracking-widest">
+<a class="hover:text-white transition-colors" href="#">Mentions Légales</a>
+<a class="hover:text-white transition-colors" href="#">Confidentialité</a>
+<a class="hover:text-white transition-colors" href="#">FAQ</a>
+</div>
+</div>
+</footer>
+<!-- Floating WhatsApp -->
+<a class="fixed bottom-8 right-8 w-16 h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl z-50 hover:scale-110 transition-transform active:scale-95 group" href="https://wa.me/21200000000">
+<span class="material-symbols-outlined text-3xl" data-icon="chat">chat</span>
+<span class="absolute right-full mr-4 bg-white text-on-surface px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest shadow-xl opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Besoin d'aide ?</span>
+</a>
+</body></html>
